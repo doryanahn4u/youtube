@@ -1,0 +1,49 @@
+name: Approve a day (human review)
+
+# Use after you have read output/<date>/review.md and the scripts, and ticked every box in
+# review.md on GitHub. Your own perspective is added to both scripts.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date to approve, YYYY-MM-DD"
+        required: true
+      take_en:
+        description: "Your own perspective in English (at least 40 characters)"
+        required: true
+      take_ms:
+        description: "Your own perspective in Malay (at least 40 characters)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drdoryan-content
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Approve
+        env:
+          RUN_DATE: ${{ inputs.date }}
+          TAKE_EN: ${{ inputs.take_en }}
+          TAKE_MS: ${{ inputs.take_ms }}
+          REVIEWER: ${{ github.actor }}
+        run: python -m drdoryan_yt approve --date "$RUN_DATE" --take-en "$TAKE_EN" --take-ms "$TAKE_MS" --reviewer "$REVIEWER"
+      - name: Save
+        env:
+          RUN_DATE: ${{ inputs.date }}
+        run: |
+          git config user.name "drdoryan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output data
+          git commit -m "Approve $RUN_DATE"
+          git push

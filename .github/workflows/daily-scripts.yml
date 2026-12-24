@@ -1,0 +1,47 @@
+name: Daily scripts (stage 1)
+
+# Every day at 07:00 Malaysia time (23:00 UTC the day before) the pipeline picks a topic and
+# writes English and Malay scripts into output/<date>/, status "pending_review".
+# Nothing is uploaded: a human must review and approve first.
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date YYYY-MM-DD (empty = today in Malaysia)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drdoryan-content
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Generate today's scripts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUN_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$RUN_DATE" ]; then
+            python -m drdoryan_yt run --date "$RUN_DATE"
+          else
+            python -m drdoryan_yt run
+          fi
+      - name: Save the drafts to the repository
+        run: |
+          git config user.name "drdoryan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output data
+          git diff --cached --quiet || git commit -m "Daily scripts for review"
+          git push

@@ -1,0 +1,43 @@
+# DrDoryan 채널 설정. 이 파일만 고쳐도 주제 방향과 대본 톤을 바꿀 수 있습니다.
+
+[brand]
+name = "DrDoryan"
+tagline_en = "AI, explained for real life in Southeast Asia"
+tagline_ms = "AI, diterangkan untuk kehidupan sebenar di Asia Tenggara"
+persona = """
+DrDoryan is a calm, evidence-first AI guide. Faceless channel: an AI narrator voice plus
+visuals. Speaks to everyday professionals, students and small-business owners in Malaysia
+and wider Southeast Asia. Always practical, never hype. Names sources. Admits uncertainty.
+"""
+audience = "Malaysia first, then Indonesia, Singapore, Philippines, Thailand, Vietnam; English-speaking global viewers second"
+
+[model]
+# Claude 모델. 바꾸지 않아도 됩니다.
+name = "claude-opus-5-5"
+effort = "high"
+max_tokens = 16000
+
+[schedule]
+timezone = "Asia/Kuala_Lumpur"
+
+[history]
+# 최근 며칠 동안 다룬 주제와 너무 비슷하면 제외합니다.
+lookback_days = 60
+max_topic_similarity = 0.55
+# 같은 형식(format)을 다시 쓰기 전에 최소 며칠을 비웁니다.
+format_cooldown_days = 3
+
+[review]
+# 승인할 때 박사님이 직접 쓰는 "DrDoryan의 한마디"의 최소 글자 수.
+min_human_note_chars = 40
+
+[sources]
+# 최신 AI 소식을 가져오는 RSS 주소. 네트워크가 막히면 config/topic_bank.toml 의 주제를 씁니다.
+feeds = [
+  "https://news.google.com/rss/search?q=artificial+intelligence+Malaysia&hl=en-MY&gl=MY&ceid=MY:en",
+  "https://news.google.com/rss/search?q=AI+Southeast+Asia&hl=en-SG&gl=SG&ceid=SG:en",
+  "https://news.google.com/rss/search?q=kecerdasan+buatan&hl=ms&gl=MY&ceid=MY:ms",
+  "https://techcrunch.com/category/artificial-intelligence/feed/",
+  "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+]
+max_items_per_feed = 12

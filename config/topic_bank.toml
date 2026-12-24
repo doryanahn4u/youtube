@@ -1,0 +1,58 @@
+# 뉴스가 없거나 네트워크가 막힐 때 쓰는 상시(evergreen) 주제 목록입니다.
+# 자유롭게 추가하세요. region 은 선택 사항입니다.
+
+[[topic]]
+title = "How Malaysian small businesses can use AI chatbots on WhatsApp without leaking customer data"
+region = "MY"
+
+[[topic]]
+title = "What Malaysia's national AI roadmap means for ordinary workers"
+region = "MY"
+
+[[topic]]
+title = "Spotting AI deepfake scams in Southeast Asia: voice clones, fake investment ads, fake officials"
+region = "SEA"
+
+[[topic]]
+title = "AI tools that actually help students in SPM and university, and where they make you weaker"
+region = "MY"
+
+[[topic]]
+title = "Bahasa Melayu in large language models: how well does AI understand Malay and Manglish?"
+region = "MY"
+
+[[topic]]
+title = "Data centres in Johor: why Southeast Asia became an AI infrastructure hub"
+region = "MY"
+
+[[topic]]
+title = "AI in Southeast Asian healthcare: triage apps, diagnostics and the limits"
+region = "SEA"
+
+[[topic]]
+title = "Will AI take jobs in Malaysia's shared-services and BPO sector?"
+region = "MY"
+
+[[topic]]
+title = "Agentic AI explained: what AI agents can and cannot do for you today"
+region = "GLOBAL"
+
+[[topic]]
+title = "Copyright and AI-generated content: what creators in ASEAN should know"
+region = "SEA"
+
+[[topic]]
+title = "Using AI for halal-compliance checks, Islamic finance and local regulations"
+region = "MY"
+
+[[topic]]
+title = "AI in agriculture: palm oil, rice and smart farming in Southeast Asia"
+region = "SEA"
+
+[[topic]]
+title = "Prompting in Malay versus English: does the language change the answer?"
+region = "MY"
+
+[[topic]]
+title = "AI regulation compared: EU AI Act, Korea's AI Basic Act and ASEAN's guidelines"
+region = "GLOBAL"
